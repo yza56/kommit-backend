@@ -6,6 +6,9 @@ Backend de Kommit : une API Node.js / TypeScript (Express).
 
 ```
 kommit-backend/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── .claude/
 │   ├── agents/          # agents de test (planner, writers) et code-reviewer
 │   ├── hooks/
@@ -82,12 +85,14 @@ kommit-backend/
 │   └── smokes-KOM-06.md
 ├── .env.example
 ├── .gitignore
+├── .nvmrc
 ├── CLAUDE.md
 ├── eslint.config.js
 ├── package.json
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml
 ├── prisma.config.ts
+├── render.yaml
 ├── tsconfig.json
 └── vitest.config.ts
 ```
