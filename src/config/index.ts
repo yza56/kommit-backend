@@ -23,5 +23,7 @@ export const config = {
   databaseUrl,
   betterAuthSecret,
   betterAuthUrl: process.env.BETTER_AUTH_URL ?? 'http://localhost:3000',
-  allowedOrigins: [5173, 5174, 5175, 5176].map((port) => `http://localhost:${port}`),
+  allowedOrigins:
+    process.env.ALLOWED_ORIGINS?.split(',').map((origin) => origin.trim()) ??
+    [5173, 5174, 5175, 5176].map((port) => `http://localhost:${port}`),
 }

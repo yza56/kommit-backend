@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: kommit-backend-jeffyza-dev
+    runtime: node
+    plan: free
+    branch: dev
+    autoDeploy: true
+    # pnpm build ne lance pas prisma generate, et le client généré n'est pas dans git
+    buildCommand: pnpm install --frozen-lockfile && pnpm db:generate && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: BETTER_AUTH_URL
+        value: https://kommit-backend-jeffyza-dev.onrender.com
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:5173,https://kommit-frontend-jeffyza-dev.vercel.app
