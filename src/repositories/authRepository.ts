@@ -13,6 +13,12 @@ export const auth = betterAuth({
   secret: config.betterAuthSecret,
   baseURL: config.betterAuthUrl,
   trustedOrigins: config.allowedOrigins,
+  // Vérifié dans better-auth 1.7.10 : le cookie sort en SameSite=Lax par défaut, et Secure
+  // seulement si baseURL est en https. Un front sur un autre domaine exige None + Secure,
+  // mais None sans Secure est refusé par les navigateurs : donc seulement en https.
+  advanced: config.betterAuthUrl.startsWith('https://')
+    ? { defaultCookieAttributes: { sameSite: 'none', secure: true } }
+    : {},
   emailAndPassword: {
     enabled: true,
     minPasswordLength: PASSWORD_MIN_LENGTH,
